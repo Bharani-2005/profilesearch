@@ -35,9 +35,11 @@ function App() {
     <div className="app">
       <h1 className="title">
   <FaGithub className="github-logo" />
-  GitHub Analyzer
+  GitHub Analyzer (Search By Name)
 </h1>
 
+   
+   
       <SearchByName onSelect={fetchProfile} />
 
       {loading && <Loader />}

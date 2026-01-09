@@ -1,11 +1,10 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #3F5EFB;
-background: radial-gradient(circle, rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%);
-  background-size: 400% 400%;
-  animation: gradientBG 12s ease infinite;
-  font-family: Arial, sans-serif;
+  
+  background: #348F50;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #56B4D3, #348F50);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #56B4D3, #348F50); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
 }
 
 @keyframes gradientBG {
@@ -76,28 +75,185 @@ button:hover {
     transform: scale(1) rotate(0deg);
   }
 }
+@media (max-width: 600px) {
+  .search-results {
+    grid-template-columns: 1fr;
+  }
+}
+.search-results {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 👈 FORCE 3 per row */
+  gap: 10px;
+  padding: 10px;
+}
+.result-card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Avatar smaller for mobile */
+.result-card img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.result-card p {
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.result-card a {
+  font-size: 12px;
+}
+
+
+
+
+
+.search-wrapper {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Bigger search bar */
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Input bigger */
+.search-container input {
+  width: 220px;
+  height: 54px;
+  padding: 0 20px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+/* Button bigger */
+.search-container button {
+  height: 54px;
+  padding: 0 32px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: none;
+  background-color:black;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-container button:hover {
+  background-color: #405cf5;
+}
+
+/* Loading text */
+.loading-text {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* Search results cards */
+.search-results {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.result-card {
+  background:white;
+  padding: 14px;
+  border-radius: 12px;
+  width: 160px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.result-card img {
+  width: 60px;
+  border-radius: 50%;
+}
+
+.result-card p {
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.result-card a {
+  font-size: 14px;
+  color: blue;
+  text-decoration: none;
+}
+
 
 .app {
   text-align: center;
   padding: 40px;
 }
-
-/* Search */
-.search input {
-  
-  padding: 10px;
-  width: 220px;
-  
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
 }
 
-.search button {
+/* Search input */
+.search-container input {
+  width: 360px;          /* makes input wider */
+  height: 45px;          /* makes input taller */
+  padding: 0 14px;
+  font-size: 16px;       /* larger text */
+  border-radius: 10px;   /* smooth rounded corners */
+  border: 1px solid black;
+  outline: none;
+}
+
+/* Search button */
+.search-container button {
+  height: 45px;          /* same height as input */
+  padding: 0 24px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  background-color:#22C1C3;
+  border:1px black solid ;
+  color: black;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-container button:hover {
+  background-color:beige;
+}
+
+/* Search */
+/* .search input {
+  
+  padding: 10px;
+  width: 520px;
+  
+} */
+
+/* .search button {
   padding: 2px 18px;
   border-radius: 8px;
   
   margin-left: 5px;
   cursor: pointer;
   
-}
+} */
 
 /* Profile Card */
 .card {

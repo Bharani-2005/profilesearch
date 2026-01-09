@@ -22,16 +22,19 @@ function SearchByName({ onSelect }) {
   };
 
   return (
-    <div>
-      <input
-        type="text"
-        placeholder="Search by name"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <button onClick={handleSearch}>Search</button>
+    <div className="search-wrapper">
+      {/* 🔍 Search bar */}
+      <div className="search-container">
+        <input
+          type="text"
+          placeholder="Search by name"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <button onClick={handleSearch}>Search</button>
+      </div>
 
-      {loading && <p>Loading...</p>}
+      {loading && <p className="loading-text">Loading...</p>}
 
       {results.length > 0 && (
         <div className="search-results">
@@ -41,9 +44,9 @@ function SearchByName({ onSelect }) {
               className="result-card"
               onClick={() => onSelect(user.login)}
             >
-              <img src={user.avatar_url} alt="avatar" width={50} />
+              <img src={user.avatar_url} alt="avatar" />
               <p>{user.login}</p>
-              <a href={user.html_url} target="_blank">
+              <a href={user.html_url} target="_blank" rel="noreferrer">
                 View GitHub
               </a>
             </div>
